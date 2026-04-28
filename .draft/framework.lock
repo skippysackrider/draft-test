@@ -1,0 +1,6 @@
+schemaVersion: "1.0"
+framework:
+  source: https://github.com/dsackr/draft-framework.git
+  pinnedRef: main
+  pinnedCommit: 1cb7e42cf0dba846b4ae4985cdd25d9d8ec36f83
+  updatedAt: 2026-04-28T23:24:02Z

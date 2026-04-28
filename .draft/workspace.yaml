@@ -1,0 +1,48 @@
+schemaVersion: '1.0'
+workspace:
+  name: draft-workspace
+  mode: shared-app
+repository:
+  provider: github
+  owner: skippysackrider
+  name: draft-test
+  defaultBranch: null
+  devBranch: draft-dev
+  publishMode: pull-request
+framework:
+  source: https://github.com/dsackr/draft-framework.git
+  pinnedRef: main
+  pinnedCommit: 1cb7e42cf0dba846b4ae4985cdd25d9d8ec36f83
+paths:
+  catalog: catalog
+  configurations: configurations
+auth:
+  localMode: gh
+  sharedAppMode: github-app
+draftsman:
+  mode: embedded
+  external:
+    enabled: true
+    description: 'Use an external AI agent with AGENTS.md, AI_INDEX.md, and the DRAFT
+      App API. This mode does not require the app to store AI provider credentials.
+
+      '
+    entrypoints:
+    - AGENTS.md
+    - AI_INDEX.md
+    - framework/docs/draftsman.md
+    - app/api
+  embedded:
+    enabled: true
+    provider: openai
+    model: gpt-5.5
+    auth:
+      type: oauth
+      clientId: app_EMoamEEZ73f0CkXaXp7hrann
+      redirectUri: http://localhost:1455/auth/callback
+      tokenStorage: user-local
+      apiKeysAllowed: false
+  security:
+    storeSecretsInWorkspace: false
+    sendGitCredentialsToModel: false
+    writeRequiresAppValidation: true
